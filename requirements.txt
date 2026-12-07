@@ -4,6 +4,7 @@ scikit-learn
 matplotlib
 seaborn
 openpyxl
+statsmodels
 jupyter
 
 # Add packages here as each module needs them (numpy comes with pandas)
