@@ -6,5 +6,7 @@ seaborn
 openpyxl
 statsmodels
 jupyter
+streamlit
+xgboost
 
 # Add packages here as each module needs them (numpy comes with pandas)

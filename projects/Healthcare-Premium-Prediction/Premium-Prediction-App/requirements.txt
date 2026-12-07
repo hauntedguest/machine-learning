@@ -1,0 +1,6 @@
+# Versions the app was tested with; the saved models depend on them.
+streamlit==1.68.0
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib
