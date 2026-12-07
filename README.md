@@ -11,13 +11,42 @@ I'm an automation engineer (RPA) moving into AI engineering. Everything here is 
 | # | Module | Status | Highlights |
 |---|---|---|---|
 | 01 | [Math & Statistics](01-math-and-statistics) | ✅ Done | Probability, distributions, hypothesis testing, A/B testing |
-| 02 | [Machine Learning](02-machine-learning) | 🟡 In progress | **Regression ✅** · **Classification 🟡** · **Ensembles 🟡** · Unsupervised · ML lifecycle |
+| 02 | [Machine Learning](02-machine-learning) | 🟡 In progress | **Regression ✅** · **Classification 🟡** · **Ensembles 🟡** · **Feature selection 🟡** · **Unsupervised 🟡** · ML lifecycle |
 | 03 | [Deep Learning](03-deep-learning) | ⏳ Not started | PyTorch, CNNs, transfer learning, RNN/LSTM, Transformers |
 | 04 | [NLP](04-nlp) | ⏳ Not started | Text preprocessing, TF-IDF, embeddings, spaCy, Hugging Face, BERT |
 | 05 | [Gen AI & Agentic AI](05-gen-ai-and-agentic-ai) | ⏳ Not started | LLMs, RAG, LangChain, LangGraph, CrewAI, MCP, AI agents |
-| ⭐ | [Projects](projects) | ⏳ Not started | End-to-end, deployed projects for each module |
+| ⭐ | [Projects](projects) | 🟡 In progress | End-to-end, deployed projects for each module · **Healthcare premium prediction 🟡** |
 
 ## Latest work
+
+### Project: Healthcare premium prediction
+
+| Notebook | What it does | Result |
+|---|---|---|
+| [Full-data model](projects/Healthcare-Premium-Prediction/ml_premium_prediction.ipynb) | Cleans 50,000 insurance policies (missing values, negative dependants, ages over 100, top 0.1% incomes), builds a medical-history risk score, drops `income_level` after a VIF check, then compares linear regression, ridge and a tuned `XGBRegressor` (`RandomizedSearchCV`) | R² **0.98** (linear 0.93), but 30% of test predictions were off by more than 10%, mostly for customers 25 and under |
+| [Age segmentation](projects/Healthcare-Premium-Prediction/data_segmentation.ipynb) | Splits the data into age 25 and under (20,096 rows) and over 25 (29,904 rows) so each group gets its own model | |
+| [Model: age 25 and under](projects/Healthcare-Premium-Prediction/ml_premium_prediction_young.ipynb) | Same pipeline on the young segment with linear regression and XGBoost | R² 0.60 for both, 73% of predictions off by more than 10% |
+| [Model: over 25](projects/Healthcare-Premium-Prediction/ml_premium_prediction_rest.ipynb) | Same pipeline on the older segment with linear regression, ridge and tuned XGBoost | XGBoost R² **0.99** (linear 0.95), only 0.3% of predictions off by more than 10% |
+| [Model: age 25 and under + genetic risk](projects/Healthcare-Premium-Prediction/ml_premium_prediction_young_with_gr.ipynb) | Adds a `genetical_risk` feature to the young segment and exports the linear regression model and scaler with `joblib` | R² 0.60 → **0.99**, predictions off by more than 10%: 73% → **2%** |
+| [Model: over 25 + genetic risk](projects/Healthcare-Premium-Prediction/ml_premium_prediction_rest_with_gr.ipynb) | Adds a `genetical_risk` column set to 0 so both models take the same inputs, and exports the XGBoost model and scaler | Same as the over-25 model (R² 0.99) |
+| [Streamlit app](projects/Healthcare-Premium-Prediction/Premium-Prediction-App) | A form that picks the young or over-25 model by age and predicts the annual premium (`app.py` + `prediction_helper.py`) | |
+
+### Unsupervised learning
+
+| Notebook | What it does | Result |
+|---|---|---|
+| [K-means](02-machine-learning/UnSupervised-Learning/K-Means-Clustering/income_clustering_kmeans.ipynb) | Segments people by age and income with K-means, rescales both with `MinMaxScaler`, and uses the elbow method to pick k | k = **3** (SSE 5.43 → 2.09 → 0.48) |
+| [Hierarchical clustering](02-machine-learning/UnSupervised-Learning/Heirarchial-Clustering/income_hierarchical_clustering.ipynb) | Clusters 8 people by age and income with `AgglomerativeClustering`, then with scipy `linkage`, a dendrogram and `fcluster` | 2 and 3 clusters |
+| [Noisy circles: K-means vs hierarchical](02-machine-learning/UnSupervised-Learning/Heirarchial-Clustering/noisy_circles_kmeans_vs_hc.ipynb) | Clusters 1,500 points in two concentric circles with K-means and single-linkage agglomerative clustering | Only single linkage separates the two rings |
+| [DBSCAN: synthetic data](02-machine-learning/UnSupervised-Learning/DB-Scan/dbscan_synthetic_data.ipynb) | Runs DBSCAN (`eps=0.3`, `min_samples=10`) on 750 scaled points from 3 blobs | **3** clusters + 18 noise points |
+| [DBSCAN: customer segmentation](02-machine-learning/UnSupervised-Learning/DB-Scan/dbscan_customer_segmentation.ipynb) | Clusters 8 people by age and income with DBSCAN (`eps=10`, `min_samples=2`) | 2 clusters, 3 people marked as noise |
+
+### Feature selection
+
+| Notebook | What it does | Result |
+|---|---|---|
+| [Correlation](02-machine-learning/04-Feature-Engineering/Correlation/feature_selection_using_corr.ipynb) | One-hot encodes house colour, keeps only features with absolute correlation to price above 0.2, and trains a linear regression on them | Area + bedrooms kept, R² **0.97** |
+| [VIF](02-machine-learning/04-Feature-Engineering/VIF-Salary-Prediction/salaries_vif.ipynb) | Predicts salary (1,000 rows), finds age and experience are collinear (VIF ≈ 27.8 each) with `statsmodels`, drops age and retrains | R² 0.9526 → 0.9524 with one feature fewer |
 
 ### Ensemble learning
 
@@ -74,16 +103,25 @@ See the [Machine Learning module](02-machine-learning) for the full topic list a
 │   │   ├── 04-Naive-Bayes-SMS Spam Classifier/
 │   │   ├── 05- Decision Tree/
 │   │   └── 06 - Class Imbalance/
-│   └── 03-Ensemble-learning/
-│       ├── 01-Voting-classifier-regressor/
-│       ├── 02-Randomforest-raisinclassification/
-│       ├── 03-Gradientboosting-prediction/
-│       ├── 04-gbclassification/
-│       └── 05-XGBoost/
+│   ├── 03-Ensemble-learning/
+│   │   ├── 01-Voting-classifier-regressor/
+│   │   ├── 02-Randomforest-raisinclassification/
+│   │   ├── 03-Gradientboosting-prediction/
+│   │   ├── 04-gbclassification/
+│   │   └── 05-XGBoost/
+│   ├── 04-Feature-Engineering/
+│   │   ├── Correlation/
+│   │   └── VIF-Salary-Prediction/
+│   └── UnSupervised-Learning/
+│       ├── DB-Scan/
+│       ├── Heirarchial-Clustering/
+│       └── K-Means-Clustering/
 ├── 03-deep-learning/
 ├── 04-nlp/
 ├── 05-gen-ai-and-agentic-ai/
 ├── projects/
+│   └── Healthcare-Premium-Prediction/
+│       └── Premium-Prediction-App/
 └── assets/
 ```
 
@@ -91,18 +129,17 @@ Each module folder has its own README with the topics it covers and a checklist 
 
 ## Tech stack
 
-**Used so far:** Python · pandas · scikit-learn · XGBoost · imbalanced-learn · Matplotlib · Seaborn · Jupyter
+**Used so far:** Python · pandas · NumPy · scikit-learn · XGBoost · imbalanced-learn · statsmodels · SciPy · Matplotlib · Seaborn · Streamlit · Jupyter
 
 **Coming up in this repo:**
 
 | Area | Tools |
 |---|---|
-| Data & math | NumPy |
 | Machine learning | MLflow |
 | Deep learning | PyTorch, Optuna |
 | NLP | spaCy, Hugging Face Transformers |
 | Gen AI & agents | LangChain, LangGraph, CrewAI, ChromaDB, MCP, Amazon Bedrock AgentCore |
-| Apps & deployment | Streamlit, FastAPI |
+| Apps & deployment | FastAPI |
 
 ## Run it locally
 

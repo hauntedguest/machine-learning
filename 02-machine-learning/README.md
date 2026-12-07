@@ -81,15 +81,34 @@ Supervised and unsupervised machine learning with scikit-learn, from the math be
 
 ## 4. Model evaluation and tuning
 
-- [ ] ROC curve and AUC
-- [ ] Cost-benefit analysis using ROC
-- [ ] K-fold and stratified K-fold cross-validation
-- [ ] Hyperparameter tuning
-- [ ] Variance Inflation Factor (VIF)
+| Topic | Status | Notebook |
+|---|---|---|
+| ROC curve and AUC | ⏳ | |
+| Cost-benefit analysis using ROC | ⏳ | |
+| K-fold and stratified K-fold cross-validation | ⏳ | |
+| Hyperparameter tuning | ⏳ | |
+| Feature selection using correlation | ✅ | 📓 [Correlation](04-Feature-Engineering/Correlation) |
+| Variance Inflation Factor (VIF) | ✅ | 📓 [VIF-Salary-Prediction](04-Feature-Engineering/VIF-Salary-Prediction) |
+
+### Key takeaways
+
+- Correlation with the target is a quick filter. On the home-price data, area (0.95) and bedrooms (0.44) passed a 0.2 threshold while every one-hot colour column was around 0.05, and a linear regression on just area and bedrooms scored R² 0.97.
+- VIF catches features that duplicate each other. On the salary data, age and years of experience both had a VIF of about 27.8. Dropping age brought every VIF down to about 1.0 and the test R² barely moved (0.9526 → 0.9524).
 
 ## 5. Unsupervised learning
 
-- [ ] K-means clustering
+| Topic | Status | Notebook |
+|---|---|---|
+| K-means clustering | ✅ | 📓 [K-Means-Clustering](UnSupervised-Learning/K-Means-Clustering) |
+| Hierarchical clustering | ✅ | 📓 [Heirarchial-Clustering](UnSupervised-Learning/Heirarchial-Clustering) |
+| DBSCAN | ✅ | 📓 [DB-Scan](UnSupervised-Learning/DB-Scan) |
+
+### Key takeaways
+
+- K-means is distance based, so scale first. Clusters on raw age and income were off until `MinMaxScaler`; the elbow chart then showed k = 3 (SSE 5.43 → 2.09 → 0.48, flattening after that).
+- Hierarchical clustering can be read from a dendrogram: scipy's `linkage` records each merge and its distance, and `fcluster` cuts the tree into a chosen number of clusters.
+- On two noisy concentric circles, K-means split the data down the middle, while single-linkage agglomerative clustering separated the inner and outer rings.
+- DBSCAN doesn't need the number of clusters and labels outliers as `-1`. On 750 synthetic points it found 3 clusters (243–245 points each) and marked 18 as noise.
 
 ## 6. ML project lifecycle
 
@@ -103,7 +122,7 @@ Supervised and unsupervised machine learning with scikit-learn, from the math be
 
 ## Projects for this module
 
-- [ ] Healthcare premium prediction (regression)
+- [ ] [Healthcare premium prediction](../projects/Healthcare-Premium-Prediction) (regression) 🟡 in progress: notebooks and a Streamlit app
 - [ ] Beverage price range prediction (classification)
 
 See [projects](../projects).
