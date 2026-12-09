@@ -7,6 +7,8 @@ openpyxl
 statsmodels
 jupyter
 streamlit
+optuna
+imbalanced-learn
 xgboost
 
 # Add packages here as each module needs them (numpy comes with pandas)
