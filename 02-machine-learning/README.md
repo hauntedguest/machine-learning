@@ -96,7 +96,7 @@ Supervised and unsupervised machine learning with scikit-learn, from the math be
 - VIF catches features that duplicate each other. On the salary data, age and years of experience both had a VIF of about 27.8. Dropping age brought every VIF down to about 1.0 and the test R² barely moved (0.9526 → 0.9524).
 - In the credit risk project, Information Value (IV) worked as a filter for both numeric and categorical features: keeping features with IV above 0.02 left 10 of 21, led by credit utilization ratio (IV 2.35) and delinquency ratio (0.72).
 - AUC measures how well a model ranks defaulters above non-defaulters, independent of the threshold. The final credit risk model scored AUC 0.98 (Gini = 2·AUC − 1 = 0.97), and its top probability decile held 84% of all defaults (KS 86 by the second decile).
-- Optuna searched logistic regression and XGBoost hyperparameters on SMOTE Tomek–resampled data. Tuned XGBoost had the higher F1 for defaulters (0.78 vs 0.71), but logistic regression caught more of them (recall 0.94 vs 0.86) and is easier to explain, so it was kept as the final model.
+- Optuna searched logistic regression and XGBoost hyperparameters on SMOTE Tomek–resampled data. Tuned XGBoost had the higher F1 for defaulters (0.78 vs 0.70), but logistic regression caught more of them (recall 0.94 vs 0.86) and is easier to explain, so it was kept as the final model.
 
 ## 5. Unsupervised learning
 
