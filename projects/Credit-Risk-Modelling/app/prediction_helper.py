@@ -1,10 +1,12 @@
+from pathlib import Path
+
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import MinMaxScaler
 
-# Path to the saved model and its components
-MODEL_PATH = 'artifacts/model_data.joblib'
+# Path to the saved model, resolved relative to this file (works from any working directory)
+MODEL_PATH = Path(__file__).resolve().parent / 'artifacts' / 'model_data.joblib'
 
 # Load the model and its components
 model_data = joblib.load(MODEL_PATH)
