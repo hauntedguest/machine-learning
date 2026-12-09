@@ -26,3 +26,4 @@ wandb/
 
 # The premium prediction app needs its saved models to run
 !projects/Healthcare-Premium-Prediction/Premium-Prediction-App/artifacts/*.joblib
+!projects/Credit-Risk-Modelling/app/artifacts/*.joblib
