@@ -9,6 +9,8 @@ jupyter
 streamlit
 optuna
 imbalanced-learn
+torch
+transformers
 xgboost
 
 # Add packages here as each module needs them (numpy comes with pandas)
