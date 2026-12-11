@@ -12,12 +12,27 @@ I'm an automation engineer (RPA) moving into AI engineering. Everything here is 
 |---|---|---|---|
 | 01 | [Math & Statistics](01-math-and-statistics) | ✅ Done | Probability, distributions, hypothesis testing, A/B testing |
 | 02 | [Machine Learning](02-machine-learning) | 🟡 In progress | **Regression ✅** · **Classification 🟡** · **Ensembles 🟡** · **Feature selection 🟡** · **Unsupervised 🟡** · ML lifecycle |
-| 03 | [Deep Learning](03-deep-learning) | ⏳ Not started | PyTorch, CNNs, transfer learning, RNN/LSTM, Transformers |
+| 03 | [Deep Learning](03-deep-learning) | 🟡 In progress | **Hugging Face & BERT 🟡** · **GPT-2 next-word prediction 🟡** · PyTorch, CNNs, transfer learning, RNN/LSTM, Transformers |
 | 04 | [NLP](04-nlp) | ⏳ Not started | Text preprocessing, TF-IDF, embeddings, spaCy, Hugging Face, BERT |
 | 05 | [Gen AI & Agentic AI](05-gen-ai-and-agentic-ai) | ⏳ Not started | LLMs, RAG, LangChain, LangGraph, CrewAI, MCP, AI agents |
-| ⭐ | [Projects](projects) | 🟡 In progress | End-to-end, deployed projects for each module · **Healthcare premium prediction 🟡** |
+| ⭐ | [Projects](projects) | 🟡 In progress | End-to-end, deployed projects for each module · **Healthcare premium prediction 🟡** · **Credit risk modelling 🟡** |
 
 ## Latest work
+
+### Deep learning: Transformers
+
+| Notebook | What it does | Result |
+|---|---|---|
+| [BERT basics](03-deep-learning/transformers/transformers.ipynb) | Tokenizes a sentence with `BertTokenizer` (`bert-base-uncased`) and runs it through `BertModel` to inspect the token embeddings and the pooled sentence embedding | `last_hidden_state` [1, 12, 768], `pooler_output` [1, 768] |
+| [BERT spam classification](03-deep-learning/Spam-Classification/bert_spam_classification.ipynb) | Balances the SMS spam data (747 spam + 1,000 sampled ham), tokenizes to 128 tokens, freezes BERT and trains a small PyTorch classifier head on the `[CLS]` embedding for 2 epochs with Adam and `BCELoss`, then predicts on new messages | Validation accuracy **0.97** on 350 messages (training loss 0.27 → 0.09) |
+| [GPT-2 next-word prediction](03-deep-learning/Next-Word-Prediction/gpt2_next_word_prediction.ipynb) | Generates text with the Hugging Face `pipeline('text-generation', model='gpt2')`, then does it by hand: `GPT2Tokenizer` into `GPT2LMHeadModel`, takes the logits of the last token and picks the `argmax` | "Apollo 11 was the first crewed" → **" mission"** |
+
+### Project: Credit risk modelling
+
+| Notebook | What it does | Result |
+|---|---|---|
+| [Credit risk model](projects/Credit-Risk-Modelling/credit_risk_model_codebasics.ipynb) | Merges customer, loan and credit-bureau tables (50,000 loans, 8.6% defaults), splits before EDA to avoid leakage, cleans the data (missing residence type, processing fees over 3% of the loan, a `Personaal` typo), and engineers loan-to-income, delinquency ratio and average DPD per delinquency. Drops collinear loan-amount columns with VIF, keeps 10 features with Information Value above 0.02, then compares logistic regression, random forest and XGBoost with no resampling, undersampling and SMOTE Tomek, tuned with `RandomizedSearchCV` and Optuna | Final logistic regression: default recall 0.72 → **0.94**, AUC **0.98**, Gini 0.97, KS 86 |
+| [Streamlit app](projects/Credit-Risk-Modelling/app) | Takes a loan application, predicts the default probability and turns it into a 300–900 credit score and a Poor / Average / Good / Excellent rating (`main.py` + `prediction_helper.py`) | |
 
 ### Project: Healthcare premium prediction
 
@@ -117,9 +132,15 @@ See the [Machine Learning module](02-machine-learning) for the full topic list a
 │       ├── Heirarchial-Clustering/
 │       └── K-Means-Clustering/
 ├── 03-deep-learning/
+│   ├── Next-Word-Prediction/
+│   ├── Spam-Classification/
+│   └── transformers/
 ├── 04-nlp/
 ├── 05-gen-ai-and-agentic-ai/
 ├── projects/
+│   ├── Credit-Risk-Modelling/
+│   │   ├── app/
+│   │   └── dataset/
 │   └── Healthcare-Premium-Prediction/
 │       └── Premium-Prediction-App/
 └── assets/
@@ -129,15 +150,14 @@ Each module folder has its own README with the topics it covers and a checklist 
 
 ## Tech stack
 
-**Used so far:** Python · pandas · NumPy · scikit-learn · XGBoost · imbalanced-learn · statsmodels · SciPy · Matplotlib · Seaborn · Streamlit · Jupyter
+**Used so far:** Python · pandas · NumPy · scikit-learn · XGBoost · imbalanced-learn · statsmodels · SciPy · Optuna · PyTorch · Hugging Face Transformers · Matplotlib · Seaborn · Streamlit · Jupyter
 
 **Coming up in this repo:**
 
 | Area | Tools |
 |---|---|
 | Machine learning | MLflow |
-| Deep learning | PyTorch, Optuna |
-| NLP | spaCy, Hugging Face Transformers |
+| NLP | spaCy |
 | Gen AI & agents | LangChain, LangGraph, CrewAI, ChromaDB, MCP, Amazon Bedrock AgentCore |
 | Apps & deployment | FastAPI |
 
