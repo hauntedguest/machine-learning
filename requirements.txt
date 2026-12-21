@@ -14,6 +14,9 @@ transformers
 xgboost
 langchain-ollama
 langchain-groq
+chromadb
+huggingface_hub
+sentence-transformers
 python-dotenv
 
 # Add packages here as each module needs them (numpy comes with pandas)
