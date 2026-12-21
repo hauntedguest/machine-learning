@@ -17,6 +17,8 @@ langchain-groq
 chromadb
 huggingface_hub
 sentence-transformers
+langchain-community
+unstructured
 python-dotenv
 
 # Add packages here as each module needs them (numpy comes with pandas)
