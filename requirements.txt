@@ -12,5 +12,8 @@ imbalanced-learn
 torch
 transformers
 xgboost
+langchain-ollama
+langchain-groq
+python-dotenv
 
 # Add packages here as each module needs them (numpy comes with pandas)
