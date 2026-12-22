@@ -5,5 +5,8 @@ tiktoken
 langchain-chroma
 langchain-groq
 langchain-community
+langchain-classic
+langchain-text-splitters
 protobuf
 langchain-huggingface
+sentence-transformers

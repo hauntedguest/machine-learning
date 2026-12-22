@@ -1,5 +1,8 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "code-runner.executorMap": {
+    "python": "$workspaceRoot/.venv/bin/python -u $fullFileName"
+  },
   "gitdoc.enabled": true,
   "gitdoc.autoCommitDelay": 300000,
   "gitdoc.autoPush": "afterDelay",

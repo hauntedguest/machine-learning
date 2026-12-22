@@ -15,6 +15,13 @@ CHUNK_SIZE = 1000
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 VECTORSTORE_DIR = Path(__file__).parent / "resources/vectorstore"
 COLLECTION_NAME = "real_estate"
+# Sites like CNBC return "Access Denied" to the default scripted User-Agent
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    )
+}
 
 llm = None
 vector_store = None
@@ -52,7 +59,7 @@ def process_urls(urls):
     vector_store.reset_collection()
 
     yield "Loading data...✅"
-    loader = UnstructuredURLLoader(urls=urls)
+    loader = UnstructuredURLLoader(urls=urls, headers=HEADERS)
     data = loader.load()
 
     yield "Splitting text into chunks...✅"
@@ -85,7 +92,8 @@ if __name__ == "__main__":
         "https://www.cnbc.com/2024/12/20/why-mortgage-rates-jumped-despite-fed-interest-rate-cut.html"
     ]
 
-    process_urls(urls)
+    for status in process_urls(urls):
+        print(status)
     answer, sources = generate_answer("Tell me what was the 30 year fixed mortagate rate along with the date?")
     print(f"Answer: {answer}")
     print(f"Sources: {sources}")
