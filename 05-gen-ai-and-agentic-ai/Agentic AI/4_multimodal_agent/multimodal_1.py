@@ -9,7 +9,7 @@ from langchain_groq import ChatGroq
 
 load_dotenv()
 
-llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
 
 agent = create_agent(
     tools=[],
