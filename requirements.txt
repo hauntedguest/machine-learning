@@ -19,6 +19,8 @@ huggingface_hub
 sentence-transformers
 langchain-community
 unstructured
+langchain
+google-search-results
 python-dotenv
 
 # Add packages here as each module needs them (numpy comes with pandas)
