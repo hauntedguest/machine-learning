@@ -8,7 +8,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 load_dotenv()
 
-llm = ChatGroq(model="meta-llama/llama-4-scout-17b-16e-instruct", temperature=0)
+llm = ChatGroq(model="qwen/qwen3.8-27b", temperature=0)
 
 
 def get_item_code(item_name: str) -> str:
