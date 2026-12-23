@@ -2,8 +2,20 @@ from langsmith import Client, evaluate, traceable
 from inventory_agent import run
 from langchain.tools import tool
 from utils import cosine_similarity 
-from dotenv import load_dotenv
-load_dotenv()
+from dotenv import load_dotenv, find_dotenv
+import os
+
+env_path = find_dotenv()
+load_dotenv(env_path)
+
+# Debug: show which .env was loaded and a masked fingerprint of the LangSmith key
+_key = os.getenv("LANGSMITH_API_KEY") or os.getenv("LANGCHAIN_API_KEY") or ""
+print(f"[debug] .env file: {env_path or 'NOT FOUND'}")
+print(
+    f"[debug] LangSmith key: {_key[:9]}...{_key[-4:]} (len {len(_key)})"
+    if _key
+    else "[debug] LangSmith key: NOT SET"
+)
 
 @traceable
 def target(inputs: dict) -> dict:

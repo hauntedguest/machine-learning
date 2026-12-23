@@ -6,8 +6,8 @@ from langchain_groq import ChatGroq
 from langchain.tools import tool
 from langchain_core.messages import HumanMessage
 
-llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
-# llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
+# llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
 
 
 @tool
@@ -51,6 +51,6 @@ def run(question: str) -> str:
 
 if __name__ == "__main__":
     # question = "Do you have any airpods pro in stock?"
-    # question = "I want to travel to moon, how much will it cost?"
-    question = "What is the inventory status of iPhone 15?"
+    question = "I want to travel to moon, how much will it cost?"
+    # question = "What is the inventory status of iPhone 15?"
     print(run(question))
