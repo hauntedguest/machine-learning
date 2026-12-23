@@ -8,7 +8,7 @@ import yfinance as yf
 
 load_dotenv()
 
-llm = ChatGroq(model="qwen/qwen3-32b", temperature=0)
+llm = ChatGroq(model="openai/gpt-oss-20b", temperature=0)
 
 @tool
 def get_stock_price(ticker: str) -> str:
@@ -46,7 +46,7 @@ result = agent.invoke(
             {
                 "role": "user",
                 "content": (
-                    "What is the valuation of SpaceX?"
+                    "What is the Share Price of AAPL?"
                 ),
             }
         ]

@@ -21,6 +21,7 @@ langchain-community
 unstructured
 langchain
 google-search-results
+yfinance
 python-dotenv
 
 # Add packages here as each module needs them (numpy comes with pandas)
